@@ -1,0 +1,127 @@
+{
+  "name": "dashboard-wan-performance-pack",
+  "title": "WAN Performance Pack",
+  "version": "1.0.0",
+  "description": "WAN performance dashboards for DX NetOps: is a site down or slow, which sites lose packets and what is on those links, top device bandwidth, and an SD-WAN router deep dive. Queried live from Performance Center OData4 (Site Health also reads AppNeta).",
+  "technologies": [
+    "wan",
+    "sdwan",
+    "pc-odata4",
+    "appneta"
+  ],
+  "targets": [
+    "enterprise",
+    "portal"
+  ],
+  "requires": {
+    "grafana": ">=12.0.0",
+    "plugins": [
+      {
+        "id": "yesoreyeram-infinity-datasource",
+        "name": "Infinity",
+        "version": ">=3.0.0"
+      },
+      {
+        "id": "yesoreyeram-infinity-datasource",
+        "name": "Infinity",
+        "version": ">=3.0.0"
+      }
+    ]
+  },
+  "datasources": [
+    {
+      "input": "DS_PC_ODATA4",
+      "type": "yesoreyeram-infinity-datasource",
+      "label": "DX NetOps PC OData4",
+      "description": "Infinity datasource for Performance Center OData4, base URL ending at /pc/odata4/api (e.g. <scheme>://<portal-host>/pc/odata4/api). NetOps Portal's built-in 'NetOps OData for Default Tenant' datasource already has this form.",
+      "url_base_path": "/odata4/api"
+    },
+    {
+      "input": "DS_APPNETA",
+      "type": "yesoreyeram-infinity-datasource",
+      "label": "AppNeta",
+      "description": "Infinity datasource for the AppNeta REST API, base URL ending at /api (e.g. https://<your-appneta-host>/api), sending your AppNeta API token in an Authorization header. Only Site Health uses it.",
+      "url_base_path": "/api",
+      "optional": true,
+      "optional_note": "Only the Site Health dashboard uses AppNeta (it compares a site's availability with AppNeta's own measurements, so it needs an AppNeta account and an API token). If you do not have AppNeta, skip it: Site Health is not installed and the other three dashboards work without it.",
+      "connect": {
+        "header": "Authorization",
+        "prefix": "Token ",
+        "test_path": "/v3/organization",
+        "url_example": "https://<your-appneta-host>/api"
+      }
+    }
+  ],
+  "dashboards": [
+    {
+      "slug": "netops-site-health",
+      "uid": "netops-site-health",
+      "title": "Site Health — Down or Slow?",
+      "folder": null,
+      "file": "dashboards/netops-site-health.json"
+    },
+    {
+      "slug": "netops-packet-loss",
+      "uid": "netops-packet-loss",
+      "title": "Packet Loss — Which Sites, and What's On Those Links",
+      "folder": "Sites",
+      "file": "dashboards/netops-packet-loss.json"
+    },
+    {
+      "slug": "netops-topn-bandwidth",
+      "uid": "netops-topn-bandwidth",
+      "title": "Device Summary",
+      "folder": "Devices",
+      "file": "dashboards/netops-topn-bandwidth.json"
+    },
+    {
+      "slug": "netops-device-sdwan",
+      "uid": "netops-device-sdwan",
+      "title": "Device Deep Dive — SD-WAN Routers",
+      "folder": "Devices",
+      "file": "dashboards/netops-device-sdwan.json"
+    }
+  ],
+  "source": {
+    "repo": "DXNETOPS-FieldDev/netops-dashboard-studio",
+    "commit": "ee61770b6c6667475c0a2e88c4f88e8602abb707"
+  },
+  "verified_with": {
+    "enterprise": {
+      "date": "2026-12-08",
+      "netops": "25.4.12",
+      "grafana": "12.4.12",
+      "plugins": [
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "4.1.1"
+        },
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "4.1.1"
+        }
+      ],
+      "target": "Enterprise Grafana"
+    },
+    "portal": {
+      "date": "2026-12-08",
+      "netops": "25.4.12",
+      "grafana": "12.4.2",
+      "plugins": [
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "3.6.0"
+        },
+        {
+          "id": "yesoreyeram-infinity-datasource",
+          "name": "Infinity",
+          "version": "3.6.0"
+        }
+      ],
+      "target": "NetOps Portal (embedded Grafana)"
+    }
+  }
+}

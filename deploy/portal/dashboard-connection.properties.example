@@ -1,0 +1,89 @@
+# ==============================================================================
+# NetOps Dashboard Utility Configuration Template (dashboard-connection.properties.example)
+# ==============================================================================
+#
+# Instructions:
+# 1. Copy this file to 'dashboard-connection.properties' in the same directory as the script:
+#      cp dashboard-connection.properties.example dashboard-connection.properties
+# 2. Fill in your environment details below.
+#
+# SECURITY NOTICE: Once filled in, dashboard-connection.properties contains sensitive credentials.
+# Do NOT commit it to version control or leave it world-readable.
+#
+# Precedence: Shell environment variables override any settings in this file.
+
+# ------------------------------------------------------------------------------
+# TARGET SELECTION (REQUIRED)
+# ------------------------------------------------------------------------------
+# Explicitly define where dashboards should be imported/managed:
+#   - "netops-grafana"     : NetOps Portal embedded Grafana (uses Portal SSO authentication)
+#   - "standalone-grafana" : Standalone Enterprise Grafana (uses Service Account Token or Basic Auth)
+#
+TARGET_TYPE=netops-grafana
+#TARGET_TYPE=standalone-grafana
+
+# ------------------------------------------------------------------------------
+# SECTION A: NetOps Portal Settings
+# Active when TARGET_TYPE=netops-grafana
+# ------------------------------------------------------------------------------
+PORTAL_HOST=netops-portal.example.com
+PORTAL_SCHEME=https
+# PORTAL_PORT=8182
+# SSO_PORT=8382
+PORTAL_USER=admin
+PORTAL_PASSWORD=
+
+# ------------------------------------------------------------------------------
+# SECTION B: Target Standalone Enterprise Grafana Settings
+# Active when TARGET_TYPE=standalone-grafana
+# ------------------------------------------------------------------------------
+# TARGET_GRAFANA_URL=https://grafana.enterprise.example.com:3000
+#
+# Option B1: Service Account Token (Recommended)
+# TARGET_GRAFANA_TOKEN=glsa_...
+#
+# Option B2: Basic Authentication
+# TARGET_GRAFANA_USER=admin
+# TARGET_GRAFANA_PASSWORD=
+
+# ------------------------------------------------------------------------------
+# SECTION C: Source Standalone Grafana Settings
+# Needed when importing directly from a live standalone Grafana instance
+# (a source URL that does NOT contain /pc/grafana).
+# ------------------------------------------------------------------------------
+# SOURCE_GRAFANA_TOKEN=glsa_...
+# SOURCE_GRAFANA_USER=admin
+# SOURCE_GRAFANA_PASSWORD=
+
+# ------------------------------------------------------------------------------
+# SECTION C2: Source NetOps Portal Settings (Portal-to-Portal import)
+# Needed when importing from a live source whose URL contains /pc/grafana --
+# e.g. import https://source-portal.example.com:8182/pc/grafana "My Folder".
+# Detected automatically from the URL shape; SOURCE_GRAFANA_* above is NOT
+# used in this case, since Portal's gateway ignores Authorization headers
+# entirely and only accepts a session obtained via its own SSO login.
+# ------------------------------------------------------------------------------
+# SOURCE_PORTAL_USER=admin
+# SOURCE_PORTAL_PASSWORD=
+#
+# Optional overrides (defaults: same scheme as the source URL, port 8382
+# for https / 8381 for http -- matches Portal's standard SSO port
+# convention on the same host as the gateway URL):
+# SOURCE_SSO_SCHEME=https
+# SOURCE_SSO_PORT=8382
+
+# ------------------------------------------------------------------------------
+# SECTION D: GitHub Authentication
+# Needed when importing from a private GitHub repository.
+# ------------------------------------------------------------------------------
+# GITHUB_TOKEN=ghp_...
+
+# ------------------------------------------------------------------------------
+# SECTION E: Batch Mode (--batch flag)
+# Instead of a prompt per detected datasource, --batch reads the mapping from
+# this file, prints one summary (source, target, resolved mapping), and asks a
+# single confirmation before writing anything. Any source datasource not
+# listed in the file is left unmapped (imported as-authored) -- see
+# datasource-map.json.example for the file format.
+# ------------------------------------------------------------------------------
+# DATASOURCE_MAP_FILE=./datasource-map.json

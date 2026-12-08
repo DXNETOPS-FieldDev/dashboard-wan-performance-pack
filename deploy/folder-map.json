@@ -1,0 +1,21 @@
+{
+  "root": "WAN Performance",
+  "root_dashboards": [
+    "netops-site-health.json"
+  ],
+  "folders": [
+    {
+      "title": "Sites",
+      "dashboards": [
+        "netops-packet-loss.json"
+      ]
+    },
+    {
+      "title": "Devices",
+      "dashboards": [
+        "netops-topn-bandwidth.json",
+        "netops-device-sdwan.json"
+      ]
+    }
+  ]
+}
