@@ -1,7 +1,7 @@
 {
   "name": "dashboard-wan-performance-pack",
   "title": "WAN Performance Pack",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "WAN performance dashboards for DX NetOps: is a site down or slow, which sites lose packets and what is on those links, top device bandwidth, and an SD-WAN router deep dive. Queried live from Performance Center OData4 (Site Health also reads AppNeta).",
   "technologies": [
     "wan",

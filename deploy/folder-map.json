@@ -1,5 +1,5 @@
 {
-  "root": "WAN Performance",
+  "root": "WAN Performance (Pack)",
   "root_dashboards": [
     "netops-site-health.json"
   ],

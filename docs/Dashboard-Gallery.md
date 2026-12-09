@@ -11,7 +11,7 @@ Every dashboard in this pack, as it renders. Linked from the table in [`README.m
 
 **Answers:** Is this site down, or just slow? One page, a Site dropdown over every measured site
 
-`netops-site-health` · folder *WAN Performance* · [dashboard JSON](../dashboards/netops-site-health.json) · [guide](netops-site-health.md)
+`netops-site-health` · folder *WAN Performance (Pack)* · [dashboard JSON](../dashboards/netops-site-health.json) · [guide](netops-site-health.md)
 
 ---
 
